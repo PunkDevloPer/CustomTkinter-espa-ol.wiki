@@ -26,6 +26,17 @@ Un tema es descrito por un archivo .json como este: dark-blue.json. También pue
 .json al método .set_default_color_theme:
 
 import customtkinter
+customtkinter.set_default_color_theme("azul oscuro")  # Temas: "azul" (estándar), "verde", "azul oscuro"
+
+Temas personalizados
+Un tema es descrito por un archivo .json como este: dark-blue.json. También puede crear su propio tema, para que no tenga que establecer el estilo para cada widget manualmente. Simplemente copie el archivo .json anterior y cambie los valores. Luego puede cargar el nuevo tema pasando la ruta a su archivo 
+
+.json al método .set_default_color_theme:
+
+import customtkinter
+
+customtkinter.set_default_color_theme("ruta/a/su/tema_personalizado.json")
+
 
 customtkinter.set_default_color_theme("ruta/a/su/tema_personalizado.json")
 
