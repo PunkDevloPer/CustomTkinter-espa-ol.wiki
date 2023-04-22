@@ -19,3 +19,32 @@ if __name__ == "__main__":
     app = App()
     app.mainloop()
 ![image](https://user-images.githubusercontent.com/55922945/233783561-f93ee100-08dd-4398-a0d6-88bfe98dd977.png)
+
+Pequeño ejemplo de aplicación en un solo archivo con .grid()
+Ahora usaremos el gestor de geometría grid para crear un sistema de cuadrícula de 2x2. La primera fila obtiene un peso de 1 para que se expanda. La segunda fila tiene un peso predeterminado de 0 y solo será tan grande como sea necesario para ajustar los widgets que contiene. Ambas columnas tienen un peso igual de 1 para que se expandan igualmente y llenen la ventana.
+El cuadro de texto tiene un columnspan de 2, por lo que llenará completamente la primera fila. Al establecer sticky en nsew, obligamos al cuadro de texto a pegarse a todos los bordes de las celdas de la cuadrícula en las que se encuentra. Se expandirá y llenará completamente la primera fila. Por lo tanto, establecemos el relleno x en 20 en ambos lados y el relleno y en (20, 0) para que no haya relleno en la parte inferior. (Vendrá de los botones y la entrada en la segunda fila).
+La entrada y el botón tienen un relleno de 20 en todos los lados y un sticky de ew, para que se expandan horizontalmente y llenen toda la celda de la cuadrícula en la que se encuentran.
+import customtkinter
+class App(customtkinter.CTk):
+    def __init__(self):
+        super().__init__()
+        self.geometry("500x300")
+        self.title("small example app")
+        self.minsize(300, 200)
+        # create 2x2 grid system
+        self.grid_rowconfigure(0, weight=1)
+        self.grid_columnconfigure((0, 1), weight=1)
+        self.textbox = customtkinter.CTkTextbox(master=self)
+        self.textbox.grid(row=0, column=0, columnspan=2, padx=20, pady=(20, 0), sticky="nsew")
+        self.combobox = customtkinter.CTkComboBox(master=self, values=["Sample text 1", "Text 2"])
+        self.combobox.grid(row=1, column=0, padx=20, pady=20, sticky="ew")
+        self.button = customtkinter.CTkButton(master=self, command=self.button_callback, text="Insert Text")
+        self.button.grid(row=1, column=1, padx=20, pady=20, sticky="ew")
+    def button_callback(self):
+        self.textbox.insert("insert", self.combobox.get() + "\n")
+if __name__ == "__main__":
+    app = App() 
+app.mainloop()}
+
+![image](https://user-images.githubusercontent.com/55922945/233783653-4ad6e921-59ce-46b4-9da6-13acf76e1345.png)
+
