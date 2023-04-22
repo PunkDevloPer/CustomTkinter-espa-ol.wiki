@@ -1,4 +1,4 @@
-# Temas
+##Colores
 
 Todos los colores de los widgets CTk pueden ser personalizados, los argumentos adecuados se pueden encontrar en la documentación de los widgets específicos. Tenga en cuenta que bg_color es sólo el color detrás del widget si tiene esquinas redondeadas. El color principal de un widget es el típico fg_color en CustomTkinter:
  
@@ -20,7 +20,7 @@ import customtkinter
 
 customtkinter.set_default_color_theme("azul oscuro")  # Temas: "azul" (estándar), "verde", "azul oscuro"
 
-Temas personalizados
+##Temas 
 Un tema es descrito por un archivo .json como este: dark-blue.json. También puede crear su propio tema, para que no tenga que establecer el estilo para cada widget manualmente. Simplemente copie el archivo .json anterior y cambie los valores. Luego puede cargar el nuevo tema pasando la ruta a su archivo 
 
 .json al método .set_default_color_theme:
@@ -28,7 +28,7 @@ Un tema es descrito por un archivo .json como este: dark-blue.json. También pue
 import customtkinter
 customtkinter.set_default_color_theme("azul oscuro")  # Temas: "azul" (estándar), "verde", "azul oscuro"
 
-Temas personalizados
+##Temas personalizados
 Un tema es descrito por un archivo .json como este: dark-blue.json. También puede crear su propio tema, para que no tenga que establecer el estilo para cada widget manualmente. Simplemente copie el archivo .json anterior y cambie los valores. Luego puede cargar el nuevo tema pasando la ruta a su archivo 
 
 .json al método .set_default_color_theme:
